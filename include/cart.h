@@ -19,7 +19,10 @@ class Cart{
                 total += product.get_quantity() * product.get_price();
             }
             cout << "---CART END---" << endl;
-            cout << "Total Cost: %d", total;
+            cout << "Total Cost: " << total;
+        }
+        void add_product(){
+            
         }
         void checkout(){
             

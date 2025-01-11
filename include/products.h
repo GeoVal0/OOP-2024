@@ -17,14 +17,14 @@ class Product{
 
     public:
         Product();
-        Product(string n, string d, string c, string s, string k, float p, float q){
+        Product(string n, string d, string c, string s, float p, string k, float q){
             name = n;
             description = d;
             category = c;
             subcategory = s;
-            kg_or_unit = k;
             price = p;
             quantity = q;
+            kg_or_unit = k;
             // id = i;
             // count = co;
         }
@@ -92,10 +92,7 @@ class Product{
                 cout << "Not enough stock\n";  
         }
         void view_info() const{    //καπου χρειαζεται ιφ αναλογα διαχειριστης πελατης
-            cout << name << " " << description << category << subcategory << price << kg_or_unit << quantity << endl;
+            cout << name << description << category << subcategory << price << kg_or_unit << quantity << endl;
         }
-        // void view_quantity_name(){
-        //     cout << quantity << name << endl;
-        // }
 
 };
