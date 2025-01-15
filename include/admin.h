@@ -11,7 +11,11 @@ class Admin: public User{
     // string name;        // καπου θα θελει λογικα λιστα/βεκτορ για να βαζουμε νεους πελατες
     // string pass;         // ola ayta ta exoyme apo user
     // bool type;
+<<<<<<< HEAD
     vector<Product> products;
+=======
+    // vector<Product> products;
+>>>>>>> c4d24e0 (new features)
     public:
         
         Admin();
@@ -41,6 +45,7 @@ class Admin: public User{
         //     int id = products.size() + 1;
         //     products.emplace_back(name, description, category, subcategory, kg_or_unit, price, quantity);
         // }
+<<<<<<< HEAD
         void edit_product(int id, string new_name, string new_description, string new_category, string new_subcategory, float new_price, float new_quantity){
             for (auto &product : products){
                 if (product.get_id() == id){
@@ -65,6 +70,32 @@ class Admin: public User{
                 }
             }
         }
+=======
+        // void edit_product(int id, string new_name, string new_description, string new_category, string new_subcategory, float new_price, float new_quantity){
+        //     for (auto &product : products){
+        //         if (product.get_id() == id){
+        //             product.change_name(new_name);
+        //             product.change_description(new_description);
+        //             product.change_category(new_category);
+        //             product.change_subcategory(new_subcategory);
+        //             product.change_price(new_price);
+        //             product.change_quantity(new_quantity);
+        //             cout << "Product edited successfully\n";
+        //             return;
+        //         }
+        //         else{
+        //             cout << "Product not found\n";
+        //         }
+        //     }
+        // }
+        // void remove_product(string name){
+        //     for (auto &product : products){
+        //         if (product.get_name() == name){
+        //             // products.erase(name);
+        //         }
+        //     }
+        // }
+>>>>>>> c4d24e0 (new features)
         void search_product(){
 
         }

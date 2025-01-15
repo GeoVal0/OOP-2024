@@ -23,7 +23,12 @@ class User{
             type = t;
         }
         ~User(){
+<<<<<<< HEAD
             
+=======
+            for (const auto &product : products)
+                delete product;
+>>>>>>> c4d24e0 (new features)
         }
 
         string get_name() const{

@@ -1,0 +1,5 @@
+Order by: user2
+Products:
+Apple  - Quantity: 5 - Subtotal: 9
+Total Cost: 9
+-------------------------------------
