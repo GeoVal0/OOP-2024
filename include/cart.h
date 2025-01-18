@@ -7,40 +7,22 @@
 using namespace std;
 
 class Cart{
-<<<<<<< HEAD
-    string product;
-    vector<Product> products;
-=======
     // string product;
     // vector<pair<Product*, float>> products;
     vector<Product*> products;
     vector<pair<Product*, float>> cart;
->>>>>>> c4d24e0 (new features)
     public:
         void view_cart(){
             float total = 0.0;
             cout << "---CART START---" << endl;
             for (auto &product : products){
                 // product.view_quantity_name();             //prepei na bgazei mono posotita onoma kai synoliki timi
-<<<<<<< HEAD
-                cout << product.get_quantity() << product.get_name() << endl;
-                total += product.get_quantity() * product.get_price();
-=======
                 cout << product->get_quantity() << product->get_name() << endl;
                 total += product->get_quantity() * product->get_price();
->>>>>>> c4d24e0 (new features)
             }
             cout << "---CART END---" << endl;
             cout << "Total Cost: " << total;
         }
-<<<<<<< HEAD
-        void add_product(){
-            
-        }
-        void checkout(){
-            
-        }
-=======
     //     void add_product(Product product, float quantity){
     //            for (auto &product : products) {
     //         if (product->get_name() == product->get_name()) {
@@ -210,5 +192,4 @@ void add_to_cart(const string &product_name, int quantity) {
         // void checkout(){
             
         // }
->>>>>>> c4d24e0 (new features)
 };

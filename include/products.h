@@ -11,21 +11,13 @@ class Product{
     string subcategory;
     string kg_or_unit;      // bool??
     float price;
-<<<<<<< HEAD
-    float quantity;
-=======
     int quantity;
->>>>>>> c4d24e0 (new features)
     int id;
     int count;              //metritis statistika
 
     public:
         Product();
-<<<<<<< HEAD
-        Product(string n, string d, string c, string s, float p, string k, float q){
-=======
         Product(string n, string d, string c, string s, float p, string k, int q){
->>>>>>> c4d24e0 (new features)
             name = n;
             description = d;
             category = c;
@@ -38,32 +30,6 @@ class Product{
         }
         ~Product() = default;
 
-<<<<<<< HEAD
-        string get_name(){
-            return name;
-        }
-        string get_description(){
-            return description;
-        }
-        string get_category(){
-            return category;
-        }
-        string get_subcategory(){
-            return subcategory;
-        }
-        string get_kg_or_unit(){
-            return kg_or_unit;
-        }
-        float get_price(){
-            return price;
-        }
-        float get_quantity(){
-            return quantity;
-        }
-        int get_id(){
-            return id;
-        }
-=======
         string get_name() const{
             return name;
         }
@@ -85,7 +51,6 @@ class Product{
         int get_quantity() const{
             return quantity;
         }
->>>>>>> c4d24e0 (new features)
         int get_count(){
             return count;
         }
@@ -111,15 +76,6 @@ class Product{
         void change_subcategory(const string &new_subcategory){
             subcategory = new_subcategory;
         }
-<<<<<<< HEAD
-        void change_price(float new_price){
-            price = new_price;
-        } 
-        void change_quantity(float new_quantity){
-            quantity = new_quantity;
-        }
-        void reduce_quantity(float amount){
-=======
         void change_price(const float new_price){
             price = new_price;
         } 
@@ -129,18 +85,13 @@ class Product{
     quantity = new_quantity;
         }
         void reduce_quantity(int amount){
->>>>>>> c4d24e0 (new features)
             if (amount <= quantity)
                 quantity -= amount;
             else
                 cout << "Not enough stock\n";  
         }
         void view_info() const{    //καπου χρειαζεται ιφ αναλογα διαχειριστης πελατης
-<<<<<<< HEAD
-            cout << name << description << category << subcategory << price << kg_or_unit << quantity << endl;
-=======
             cout << name << " " << description << " " << category << " " << subcategory << " " << price << " " << kg_or_unit << " " << quantity << endl;
->>>>>>> c4d24e0 (new features)
         }
 
 };
