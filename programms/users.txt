@@ -1,4 +1,0 @@
-user4 pass4 0
-user4,pass4,0
-user4,pass,0
-user4,pass4,0

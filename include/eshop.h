@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
 #include <map>
 #include "admin.h"
 #include "user.h"
@@ -293,7 +294,7 @@ void add_user(const string &name, const string &password, const string &isAdmin)
     cout << "User added successfully.\n";
 }
 
-// void add_product(const string &name, const string &description, const string &category, const string &subcategory, float price, const string &kg_or_unit, float quantity){
+void add_product(const string &name, const string &description, const string &category, const string &subcategory, float price, const string &kg_or_unit, float quantity){
 //             // int id = products.size() + 1;
 //     products.push_back(new Product(name, description, category, subcategory, price, kg_or_unit, quantity));
     // Δημιουργία νέου προϊόντος
@@ -343,8 +344,7 @@ void add_user(const string &name, const string &password, const string &isAdmin)
 
        
 User* login(const string &name, const string &password) {
-    // cout << "Number of users loaded: " << users.size() << endl; // Διαγνωστικό μήνυμα
->>>>>>> c4d24e0 (new features)
+    // cout << "Number of users loaded: " << users.size() << endl; // Διαγνωστικό μήνυμ
     for (auto user : users) {
                 // cout << "Checking user: " << user->get_name() << " with password: " << user->get_password() << endl;
         if (user->get_name() == name && user->get_password() == password) {
@@ -651,7 +651,7 @@ void remove_product(const string &name) {
          << std::fixed << std::setprecision(2) << product->get_price() << " @ "
          << trim(product->get_kg_or_unit()) << " @ "
          << product->get_quantity() << endl;
-}
+    }
 
     // Κλείσιμο του αρχείου
     file.close();

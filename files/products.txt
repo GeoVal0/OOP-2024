@@ -12,5 +12,4 @@ Space Odyssey @ An epic sci-fi tale @ Book @ Sci-Fi @ 15.00 @ Unit @ 30
 Romantic Saga @ A timeless romance novel @ Book @ Romance @ 9.99 @ Unit @ 60
 Laptop @ A high-performance computer @ Tech @ Laptop @ 1200.00 @ Unit @ 20
 Smartphone @ Latest model with advanced features @ Tech @ Phone @ 800.00 @ Unit @ 40
-Tablet @ Ideal for reading and light work @ Tech @ Tablet @ 600.00 @ Unit @ 25pencil,kati,Book,pencil,4,unit,100
-pen,blah,book,book,1.2,unit,100
+Tablet @ Ideal for reading and light work @ Tech @ Tablet @ 600.00 @ Unit @ 25
