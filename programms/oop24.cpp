@@ -45,121 +45,10 @@ int main(int argc, char *argv[]) {
 
         logged_user = shop.login(username, password);
 
-    //     if (logged_user) {
-    //         cout << "Welcome " << logged_user->get_name() << "!\n";
-
-    //         if (logged_user->get_type()) {  // Διαχειριστής
-    //             int admin_choice;
-    //             do {
-    //                 cout << "\n---Admin Menu---\n";
-    //                 cout << "1. Add Product\n";
-    //                 cout << "2. Edit Product\n";
-    //                 cout << "3. Remove Product\n";
-    //                 cout << "4. Search Product\n";
-    //                 cout << "5. Show Unavailable Products\n";
-    //                 cout << "6. Show Top 5 Products\n";
-    //                 cout << "7. Exit\n";
-    //                 cout << "Enter your choice: ";
-    //                 cin >> admin_choice;
-
-    //                 switch (admin_choice) {
-    //                     case 1:
-    //                         // shop.add_product();
-    //                         break;
-    //                     case 2:
-    //                         // shop.edit_product();
-    //                         break;
-    //                     case 3:
-    //                         // shop.remove_product();
-    //                         break;
-    //                     case 4:
-    //                         string query;
-    //                         cout << "Enter product name to search: ";
-    //                         cin.ignore();
-    //                         getline(cin, query);
-    //                         shop.search_product(query);
-    //                         break;
-    //                     case 5:
-    //                         // shop.show_unavailable_products();
-    //                         cout << "hds";
-    //                         break;
-    //                     case 6:
-    //                         cout << "hds";
-    //                         // shop.show_top_products();
-    //                         break;
-    //                     case 7:
-    //                         cout << "Exiting admin menu.\n";
-    //                         break;
-    //                     default:
-    //                         cout << "Invalid choice. Try again.\n";
-    //                         break;
-    //                 }
-    //             } while (admin_choice != 7);
-
-    //         } else if (!logged_user->get_type()) {  // Πελάτης
-    //             int customer_choice;
-    //             do {
-    //                 cout << "\n---Customer Menu---\n";
-    //                 cout << "1. Search for a product\n";
-    //                 cout << "2. Add product to cart\n";
-    //                 cout << "3. Update product from cart\n";
-    //                 cout << "4. Remove product from cart\n";
-    //                 cout << "5. Complete order\n";
-    //                 cout << "6. View order history\n";
-    //                 cout << "7. View cart\n";
-    //                 cout << "8. Exit\n";
-    //                 cout << "Enter your choice: ";
-    //                 cin >> customer_choice;
-
-    //                 switch (customer_choice) {
-    //                     case 1:
-    //                         string query1;
-    //                         cout << "Enter product name to search: ";
-    //                         cin.ignore();
-    //                         getline(cin, query1);
-    //                         shop.search_product(query1);
-    //                         // shop.add_to_cart();
-    //                         break;
-    //                     case 3:
-    //                         cout << "hds";
-    //                         // shop.update_cart();
-    //                         break;
-    //                     case 4:
-    //                         cout << "hds";
-    //                         // shop.remove_from_cart();
-    //                         break;
-    //                     case 5:
-    //                         cout << "hds";
-    //                         // shop.complete_order();
-    //                         break;
-    //                     case 6:
-    //                         cout << "hds";
-    //                         // shop.view_order_history();
-    //                         break;
-    //                     case 7:
-    //                         cout << "hds";
-    //                         // shop.view_cart();
-    //                         break;
-    //                     case 8:
-    //                         cout << "Exiting customer menu.\n";
-    //                         break;
-    //                     default:
-    //                         cout << "Invalid choice. Try again.\n";
-    //                         break;
-    //                 }
-    //             } while (customer_choice != 8);
-    //         }
-    //     } else {
-    //         cout << "Invalid credentials. Exiting.\n";
-    //     }
-    // } else if (option == "register") {
-    //     // shop.register_user();
-    // } else {
-    //     cout << "Invalid option. Exiting.\n";
-    // }
-
+    
     if (logged_user) {
         // cout << "Welcome " << logged_user->get_name() << "!\n";
+        cout << "Welcome " << logged_user->get_name() << "!\n";
 
         if (logged_user->get_type()) {  // Διαχειριστής
             int admin_choice;
@@ -218,11 +107,6 @@ int main(int argc, char *argv[]) {
                         // cin >> subcategory;
                         getline(cin, subcategory);
                         cout << "Give product price: ";
-    //                     while (!(cin >> price)) {
-    //     cerr << "Invalid input. Please enter a valid price: ";
-    //     cin.clear();
-    //     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    // }
                         cin >> price;
                         cout << "Give measurement type[Kg/Unit]: ";
                         cin >> kg_or_unit;
@@ -291,12 +175,10 @@ int main(int argc, char *argv[]) {
                         shop.search_product(query);
                         break;
                     case 5:
-                        // shop.show_unavailable_products();
                         cout << "Show unavailable products.\n";
                         break;
                     case 6:
                         cout << "Show top 5 products.\n";
-                        // shop.show_top_products();
                         break;
                     case 7:
                         cout << "Exiting admin menu.\n";

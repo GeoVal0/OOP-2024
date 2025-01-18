@@ -3,10 +3,6 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
-<<<<<<< HEAD
-=======
-#include <algorithm>
->>>>>>> c4d24e0 (new features)
 #include <map>
 #include "admin.h"
 #include "user.h"
@@ -297,7 +293,6 @@ void add_user(const string &name, const string &password, const string &isAdmin)
     cout << "User added successfully.\n";
 }
 
-<<<<<<< HEAD
 // void add_product(const string &name, const string &description, const string &category, const string &subcategory, float price, const string &kg_or_unit, float quantity){
 //             // int id = products.size() + 1;
 //     products.push_back(new Product(name, description, category, subcategory, price, kg_or_unit, quantity));
