@@ -9,11 +9,10 @@ class Product{
     string description;
     string category;
     string subcategory;
-    string kg_or_unit;      // bool??
+    string kg_or_unit;
     float price;
     int quantity;
-    int id;
-    int count;              //metritis statistika
+    int count;
 
     public:
         Product();
@@ -25,12 +24,10 @@ class Product{
             price = p;
             quantity = q;
             kg_or_unit = k;
-            // id = i;
-            // count = co;
         }
         ~Product() = default;
 
-        string get_name() const{
+        string get_name() const{        // συναρτήσεις getters και setters
             return name;
         }
         string get_description() const{
@@ -58,13 +55,8 @@ class Product{
         bool operator== (const Product &product){
             return (name == product.name && description == product.description && category == product.category && subcategory == product.subcategory && kg_or_unit == product.kg_or_unit && price == product.price && quantity == product.quantity);
         }
-        // friend ostream &operator<< (ostream &os, Product &product){       //υπερφόρτωση τελεστή εξόδου
-        //     for (const auto &product : )
-        //         os << *person << endl;
-        //     return os;
-        // }
 
-        void change_name(const string &new_name){
+        void change_name(const string &new_name){           // συναρτήσεις τροποπόιησης στοιχείων
             name = new_name;
         }
         void change_description(const string &new_description){
@@ -80,9 +72,7 @@ class Product{
             price = new_price;
         } 
         void change_quantity(const int new_quantity){
-            // quantity = new_quantity;
-            cout << "Changing quantity from " << quantity << " to " << new_quantity << endl;
-    quantity = new_quantity;
+            quantity = new_quantity;
         }
         void reduce_quantity(int amount){
             if (amount <= quantity)
@@ -90,8 +80,7 @@ class Product{
             else
                 cout << "Not enough stock\n";  
         }
-        void view_info() const{    //καπου χρειαζεται ιφ αναλογα διαχειριστης πελατης
+        void view_info() const{
             cout << name << " " << description << " " << category << " " << subcategory << " " << price << " " << kg_or_unit << " " << quantity << endl;
         }
-
 };
