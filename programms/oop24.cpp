@@ -1,14 +1,14 @@
-// #pragma once
 #include <iostream>
 #include <string>
 #include <vector>
 #include <fstream>
 #include <limits>
-#include "/mnt/c/Users/georg/OOP/oop2425-sdi2200026-sdi2200229/include/products.h"
-#include "/mnt/c/Users/georg/OOP/oop2425-sdi2200026-sdi2200229/include/user.h"
-#include "/mnt/c/Users/georg/OOP/oop2425-sdi2200026-sdi2200229/include/admin.h"
-#include "/mnt/c/Users/georg/OOP/oop2425-sdi2200026-sdi2200229/include/eshop.h"
-#include "/mnt/c/Users/georg/OOP/oop2425-sdi2200026-sdi2200229/include/cart.h"
+#include "../include/products.h"
+#include "../include/user.h"
+#include "../include/admin.h"
+#include "../include/eshop.h"
+#include "../include/cart.h"
+
 
 using namespace std;
 
@@ -19,17 +19,10 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    //  string categories_file = argv[1];
-    //  string products_file = argv[2];
-    //  string users_file = argv[3];
-//initialize login logout sosto 
     Eshop shop;
     Cart cart;
-    // Admin admin;
     User* logged_user = nullptr;
-    // shop.initialize(users_file, products_file, categories_file);
     shop.initialize(argc, argv);
-
 
 
     cout << "Welcome to the e-shop!!!\n";
@@ -48,10 +41,7 @@ int main(int argc, char *argv[]) {
 
     
         if (logged_user) {
-            // cout << "Welcome " << logged_user->get_name() << "!\n";
-            cout << "Welcome " << logged_user->get_name() << "!\n";
-
-            if (logged_user->get_type()) {  // Διαχειριστής
+            if (logged_user->get_type()) {          // μενου admin
                 int admin_choice;
                 do {
                     cout << "\n---Admin Menu---\n";
@@ -65,7 +55,7 @@ int main(int argc, char *argv[]) {
                     cout << "Enter your choice: ";
                     cin >> admin_choice;
 
-                    // Δημιουργία της μεταβλητής query εκτός του switch
+// Δημιουργία vector για την εκτύπωση των κατηγοριών όπως φαίνεται στα samples
                     vector<string> valid_categories = {"Food", "Drink", "Clothing", "Book", "Tech"};
                     vector<string> food_subcategories = {"Fruit", "Vegetable", "Meat", "Seafood", "Dairy", "Sweet", "Baked"};
                     vector<string> drink_subcategories = {"Juice", "Soft Drink", "Coffee", "Tea", "Dairy", "Alcohol"};
@@ -74,26 +64,18 @@ int main(int argc, char *argv[]) {
                     vector<string> tech_subcategories = {"Computer", "Laptop", "Phone", "Tablet"};
                     string query;
                     string name, description, category, subcategory, kg_or_unit, new_name, new_description, new_category, new_subcategory;
-                    // string name, description, category, subcategory, kg_or_unit;
-
                     float price, new_price;
-                    // float price, quantity;
-
-                    int quantity, new_quantity, i;
+                    int quantity, new_quantity, i;  // ύστερα από σχετική ανακοίνωση θεωρούμε τις ποσότητες ακεραίους
 
                     switch (admin_choice) {
                         case 1:
                             cin.ignore();
                             cout << "Give product title: ";
-                            // cin >> name;
                             getline(cin, name);
                             cout << "Give product description: ";
-                            // cin >> description;
                             getline(cin, description);
                             cout << "Give one of the following categories: Tech Book Clothing Drink Food ";
-                            // cin >> category;
                             getline(cin, category);
-                            //prepei analoga tin katogoria na fainontai subcategories
                             cout << "Give one of the following subcategories: ";
                             if (category == "Food")
                                 for (const auto& sub : food_subcategories) cout << sub << " ";
@@ -105,22 +87,15 @@ int main(int argc, char *argv[]) {
                                 for (const auto& sub : book_subcategories) cout << sub << " ";
                             else if (category == "Tech")
                                 for (const auto& sub : tech_subcategories) cout << sub << " ";
-                            // cin >> subcategory;
                             getline(cin, subcategory);
                             cout << "Give product price: ";
                             cin >> price;
                             cout << "Give measurement type[Kg/Unit]: ";
                             cin >> kg_or_unit;
-                            // prepei kg or unit
                             if (kg_or_unit == "Kg")
                                 cout << "Give Kgs: ";
                             else if (kg_or_unit == "Unit")
                                 cout << "Give Units: ";
-        //                     while (!(cin >> quantity)) {
-        //     cerr << "Invalid input. Please enter a valid quantity: ";
-        //     cin.clear();
-        //     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        // }
                             cin >> quantity;
                             shop.add_product(name, description, category, subcategory, price, kg_or_unit, quantity);
                             break;
@@ -160,8 +135,6 @@ int main(int argc, char *argv[]) {
                             }
                             else if (i > 5)
                                 cout << "Exit...";
-                            // shop.edit_product(name, new_name, new_description, new_category, new_subcategory, new_price, new_quantity);
-                            
                             break;
                         case 3:
                             cin.ignore();
@@ -189,9 +162,8 @@ int main(int argc, char *argv[]) {
                             break;
                     }
                 } while (admin_choice != 7);
-
             } 
-            else {  // Πελάτης
+            else {                      // μενου πελατη
                 int customer_choice;
                 do {
                     cout << "\n---Customer Menu---\n";
@@ -206,9 +178,7 @@ int main(int argc, char *argv[]) {
                     cout << "Enter your choice: ";
                     cin >> customer_choice;
 
-                    // Δημιουργία της μεταβλητής query1 εκτός του switch
                     string query1;
-                    // vector<Product*> products;
                     int quantity;
 
                     switch (customer_choice) {
@@ -225,8 +195,6 @@ int main(int argc, char *argv[]) {
                             cout << "Enter quantity: ";
                             cin >> quantity;
                             shop.add_to_cart(query1, quantity);
-                            // cout << "Add product to cart.\n";
-
                             break;
                         case 3:
                             cout << "Which product do you want to update? ";
@@ -235,29 +203,22 @@ int main(int argc, char *argv[]) {
                             cout << "Enter new quantity: ";
                             cin >> quantity;
                             shop.update_product(query1, quantity);
-                            // cout << "Update product from cart.\n";
                             break;
                         case 4:
                             cout << "Which product do you want to remove from your cart? ";
                             cin.ignore();
                             getline(cin, query1);
                             shop.remove_from_cart(query1);
-                            // cout << "Remove product from cart.\n";
                             break;
                         case 5:
                             shop.complete_order(logged_user->get_name());
                             cout << "Order Completed!";
-                            // logged_user->process_order();
-                            // cout << "Complete order.\n";
                             break;
                         case 6:
                             shop.order_history(logged_user->get_name());
-                            // logged_user->order_history();
-                            // cout << "View order history.\n";
                             break;
                         case 7:
                             shop.view_cart();
-                            // cout << "View cart.\n";
                             break;
                         case 8:
                             cout << "Exiting customer menu.\n";
@@ -283,6 +244,5 @@ int main(int argc, char *argv[]) {
         cin >> type;
         shop.add_user(username, password, type);
     }
-
     return 0;
 };
